@@ -1,0 +1,41 @@
+name: Sync Censor Studio ZIP
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches:
+      - main
+  repository_dispatch:
+    types: [app-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout landing page repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check and rebuild censor-studio.zip from Censor-Studio repo
+        run: python scripts/sync-app-zip.py
+
+      - name: Commit and push updated ZIP if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain landing/censor-studio.zip landing/.app-sync.json)" ]; then
+            git add landing/censor-studio.zip landing/.app-sync.json
+            git commit -m "chore: sync censor-studio.zip from Abrar-Husain-870/Censor-Studio"
+            git push
+          else
+            echo "No changes to censor-studio.zip"
+          fi

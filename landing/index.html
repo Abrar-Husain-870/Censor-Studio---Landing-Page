@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Ambient radial lighting matching reference -->
@@ -35,6 +35,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#features">Features</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#setup-guide">Setup Guide</a>
         <a href="#ai-privacy">AI &amp; Privacy</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -73,6 +74,7 @@
     <div class="mobile-drawer container" id="mobile-drawer" hidden>
       <a href="#features">Features</a>
       <a href="#how-it-works">How It Works</a>
+      <a href="#setup-guide">Setup Guide</a>
       <a href="#ai-privacy">AI &amp; Privacy</a>
       <a href="#faq">FAQ</a>
       <a href="./censor-studio.zip" class="btn-glossy js-download-trigger" download="censor-studio.zip" data-download-btn>
@@ -159,9 +161,10 @@
               <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
             </ol>
 
-            <p class="quick-start__reqs">
-              Requires Python 3.10+ &amp; FFmpeg (auto-detected or in <code>bin/</code>) · No NVIDIA GPU required · 100% offline-capable
-            </p>
+            <div class="quick-start__footer">
+              <span class="quick-start__reqs">Python 3.10+ · FFmpeg (or <code>bin/</code>) · No GPU needed</span>
+              <a href="#setup-guide" class="quick-start__link">Full guide ↓</a>
+            </div>
           </div>
         </div>
 
@@ -724,6 +727,198 @@
       </div>
     </section>
 
+    <!-- SECTION E2: EASY LOCAL SETUP GUIDE -->
+    <section class="section container" id="setup-guide">
+      <div class="lined-heading">
+        <span class="heading-line heading-line--left" aria-hidden="true"></span>
+        <h2>Easy Local Setup Guide</h2>
+        <span class="heading-line heading-line--right" aria-hidden="true"></span>
+      </div>
+
+      <div class="setup-guide-shell">
+        <div class="setup-top-bar">
+          <div class="setup-intro">
+            <h3>Before You Start &amp; Easy Local Setup (Takes 1 Minute)</h3>
+            <p>No VS Code or coding editor required — just use Chrome/Edge or Windows Command Prompt (CMD).</p>
+          </div>
+          <div class="os-tabs os-tabs--lg" role="tablist" aria-label="Choose your computer OS">
+            <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-os="windows">Windows (Easiest)</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="unix">macOS / Linux</button>
+          </div>
+        </div>
+
+        <!-- Windows Panel -->
+        <div class="setup-os-panel" data-os-panel="windows">
+          <div class="setup-prereq-grid">
+            <article class="setup-prereq-card">
+              <div class="setup-card-head">
+                <h4>Fastest Way (Windows 10 / 11 — CMD)</h4>
+                <span class="setup-step-tag">Recommended</span>
+              </div>
+              <p>
+                Press the <strong>Windows Key</strong>, type <code>cmd</code>, click <strong>Command Prompt</strong>, and paste these two commands one by one:
+              </p>
+              <div class="copy-stack">
+                <div class="copy-cmd-box">
+                  <code>winget install Python.Python.3.12</code>
+                  <button type="button" class="copy-btn" data-copy="winget install Python.Python.3.12">Copy</button>
+                </div>
+                <div class="copy-cmd-box">
+                  <code>winget install Gyan.FFmpeg</code>
+                  <button type="button" class="copy-btn" data-copy="winget install Gyan.FFmpeg">Copy</button>
+                </div>
+              </div>
+              <p class="setup-tip">Close Command Prompt when finished, then double-click <code>start.bat</code>.</p>
+            </article>
+
+            <article class="setup-prereq-card">
+              <div class="setup-card-head">
+                <h4>Or Install via Chrome / Browser</h4>
+                <span class="setup-step-tag">No CMD Needed</span>
+              </div>
+              <ol class="browser-install-list">
+                <li>
+                  <strong>Python 3.10+:</strong> Open Chrome → <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="inline-link">python.org/downloads</a> → run installer and check <strong>☑ Add python.exe to PATH</strong> before clicking <strong>Install Now</strong>.
+                </li>
+                <li>
+                  <strong>FFmpeg:</strong> Open Chrome → <a href="https://www.gyan.dev/ffmpeg/builds/" target="_blank" rel="noopener noreferrer" class="inline-link">gyan.dev/ffmpeg/builds</a> → download <code>ffmpeg-release-essentials.zip</code>, unzip it, and copy <code>ffmpeg.exe</code> &amp; <code>ffprobe.exe</code> from <code>bin\</code> into <code>censor-studio\bin\</code>.
+                </li>
+              </ol>
+              <div class="quick-check-bar">
+                <span class="qc-label">Optional check in CMD:</span>
+                <div class="copy-cmd-box copy-cmd-box--compact">
+                  <code>python --version &amp;&amp; ffmpeg -version</code>
+                  <button type="button" class="copy-btn" data-copy="python --version && ffmpeg -version">Copy</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="setup-steps-grid">
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">1</span>
+                <span class="setup-step-tag">Extract ZIP</span>
+              </div>
+              <h4>Unzip the Downloaded File</h4>
+              <p>
+                Download <code>censor-studio.zip</code>, right-click it, and click <strong>Extract All…</strong> to save the folder anywhere (Desktop or Downloads).
+              </p>
+              <p class="setup-warn">Do not run files inside the unextracted ZIP.</p>
+            </article>
+
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">2</span>
+                <span class="setup-step-tag">1-Click Launch</span>
+              </div>
+              <h4>Double-Click <code>start.bat</code></h4>
+              <p>
+                Open the extracted <code>censor-studio</code> folder and double-click <code>start.bat</code>. First launch takes ~20–30s to set up packages automatically.
+              </p>
+              <p class="setup-tip">If Windows Defender pops up, click <strong>More info → Run anyway</strong>.</p>
+            </article>
+
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">3</span>
+                <span class="setup-step-tag">Ready to Use</span>
+              </div>
+              <h4>App Window Opens Automatically</h4>
+              <p>
+                Censor Studio opens in a dedicated app window (or Chrome/Edge) at:
+              </p>
+              <div class="copy-cmd-box">
+                <code>http://127.0.0.1:8765</code>
+                <button type="button" class="copy-btn" data-copy="http://127.0.0.1:8765">Copy</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- macOS / Linux Panel -->
+        <div class="setup-os-panel" data-os-panel="unix" hidden>
+          <div class="setup-prereq-grid">
+            <article class="setup-prereq-card">
+              <div class="setup-card-head">
+                <h4>macOS (Homebrew in Terminal)</h4>
+                <span class="setup-step-tag">macOS</span>
+              </div>
+              <p>Open <strong>Terminal</strong> and install Python &amp; FFmpeg:</p>
+              <div class="copy-cmd-box">
+                <code>brew install python ffmpeg</code>
+                <button type="button" class="copy-btn" data-copy="brew install python ffmpeg">Copy</button>
+              </div>
+            </article>
+
+            <article class="setup-prereq-card">
+              <div class="setup-card-head">
+                <h4>Ubuntu / Debian (Terminal)</h4>
+                <span class="setup-step-tag">Linux</span>
+              </div>
+              <p>Open <strong>Terminal</strong> and install Python, venv &amp; FFmpeg:</p>
+              <div class="copy-cmd-box">
+                <code>sudo apt update &amp;&amp; sudo apt install -y python3 python3-venv ffmpeg</code>
+                <button type="button" class="copy-btn" data-copy="sudo apt update && sudo apt install -y python3 python3-venv ffmpeg">Copy</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="setup-steps-grid">
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">1</span>
+                <span class="setup-step-tag">Extract ZIP</span>
+              </div>
+              <h4>Unzip <code>censor-studio.zip</code></h4>
+              <p>
+                Double-click <code>censor-studio.zip</code> in Finder/Files (or run <code>unzip censor-studio.zip</code>) to extract the <code>censor-studio</code> folder.
+              </p>
+            </article>
+
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">2</span>
+                <span class="setup-step-tag">Run Once</span>
+              </div>
+              <h4>Run <code>./start.sh</code> in Terminal</h4>
+              <p>
+                Open Terminal inside the extracted <code>censor-studio</code> folder and paste this command:
+              </p>
+              <div class="copy-cmd-box">
+                <code>chmod +x start.sh &amp;&amp; ./start.sh</code>
+                <button type="button" class="copy-btn" data-copy="chmod +x start.sh && ./start.sh">Copy</button>
+              </div>
+            </article>
+
+            <article class="setup-step-card">
+              <div class="setup-step-head">
+                <span class="step-circle">3</span>
+                <span class="setup-step-tag">Ready to Use</span>
+              </div>
+              <h4>Opens in Your Browser</h4>
+              <p>
+                After first-run setup finishes, Censor Studio opens automatically at:
+              </p>
+              <div class="copy-cmd-box">
+                <code>http://127.0.0.1:8765</code>
+                <button type="button" class="copy-btn" data-copy="http://127.0.0.1:8765">Copy</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Helpful Notes Bar -->
+        <div class="setup-tips-bar">
+          <span><strong>Keep the terminal window open</strong> while scanning or exporting — closing it stops the local app.</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><strong>Next launch is instant:</strong> just open <code>start.bat</code> / <code>./start.sh</code> again (1–2 sec).</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><strong>Offline AI (Optional):</strong> run <code>install-offline-ai.bat</code> for local CPU AI word alignment.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION F & G: FAQ + FINAL DOWNLOAD CTA -->
     <section class="section container" id="faq">
       <div class="bottom-grid">
@@ -842,12 +1037,12 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a href="#how-it-works" id="docs-link">Docs</a>
+        <a href="#setup-guide" id="docs-link">Docs</a>
         <a href="#faq">Support</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

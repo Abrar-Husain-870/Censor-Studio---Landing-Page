@@ -4,6 +4,7 @@
  */
 const DOWNLOAD_CONFIG = {
   url: './censor-studio.zip',
+  syncMetaUrl: './.app-sync.json',
   filename: 'censor-studio.zip',
 };
 
@@ -30,11 +31,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Verify the ZIP asset exists when served over HTTP(S)
+  // Verify the ZIP asset exists and bust browser cache using synced commit SHA
   async function verifyDownloadAsset() {
     if (window.location.protocol === 'file:') return;
+    let resolvedUrl = DOWNLOAD_CONFIG.url;
     try {
-      const response = await fetch(DOWNLOAD_CONFIG.url, { method: 'HEAD' });
+      const metaRes = await fetch(DOWNLOAD_CONFIG.syncMetaUrl, { cache: 'no-store' });
+      if (metaRes.ok) {
+        const meta = await metaRes.json();
+        if (meta && typeof meta.commit === 'string' && meta.commit.length >= 7) {
+          resolvedUrl = `${DOWNLOAD_CONFIG.url}?v=${encodeURIComponent(meta.commit.slice(0, 7))}`;
+          downloadButtons.forEach((btn) => {
+            btn.setAttribute('href', resolvedUrl);
+          });
+        }
+      }
+    } catch {
+      // Fall back to base DOWNLOAD_CONFIG.url
+    }
+
+    try {
+      const response = await fetch(resolvedUrl, { method: 'HEAD', cache: 'no-store' });
       if (!response.ok) {
         markDownloadUnavailable();
       }
@@ -79,10 +96,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (docsLink) {
     docsLink.addEventListener('click', (event) => {
       event.preventDefault();
-      setQuickStartOpen(true);
-      quickStartDrawer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('setup-guide')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  // Copy command buttons in Easy Local Setup Guide
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1600);
+      } catch {
+        btn.textContent = 'Select & Copy';
+      }
+    });
+  });
 
   // Quick Start OS Tabs (Windows / macOS & Linux)
   const osTabs = document.querySelectorAll('[data-os]');
