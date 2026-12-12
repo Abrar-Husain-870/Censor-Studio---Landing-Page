@@ -1,0 +1,396 @@
+/**
+ * Centralized download source configuration.
+ * All download CTAs read from this single config object.
+ */
+const DOWNLOAD_CONFIG = {
+  url: './censor-studio.zip',
+  filename: 'censor-studio.zip',
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const downloadButtons = document.querySelectorAll('[data-download-btn]');
+  const downloadStatus = document.getElementById('download-status');
+  const quickStartToggle = document.getElementById('quick-start-toggle');
+  const quickStartDrawer = document.getElementById('quick-start-drawer');
+  const docsLink = document.getElementById('docs-link');
+
+  // Wire all download buttons to the centralized config
+  downloadButtons.forEach((btn) => {
+    btn.setAttribute('href', DOWNLOAD_CONFIG.url);
+    btn.setAttribute('download', DOWNLOAD_CONFIG.filename);
+  });
+
+  function setQuickStartOpen(isOpen) {
+    if (!quickStartToggle || !quickStartDrawer) return;
+    quickStartToggle.setAttribute('aria-expanded', String(isOpen));
+    quickStartDrawer.hidden = !isOpen;
+    const caret = quickStartToggle.querySelector('.toggle-caret');
+    if (caret) {
+      caret.textContent = isOpen ? '▴' : '▾';
+    }
+  }
+
+  // Verify the ZIP asset exists when served over HTTP(S)
+  async function verifyDownloadAsset() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const response = await fetch(DOWNLOAD_CONFIG.url, { method: 'HEAD' });
+      if (!response.ok) {
+        markDownloadUnavailable();
+      }
+    } catch {
+      markDownloadUnavailable();
+    }
+  }
+
+  function markDownloadUnavailable() {
+    downloadButtons.forEach((btn) => {
+      btn.classList.add('is-disabled');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.removeAttribute('href');
+    });
+    if (downloadStatus) {
+      downloadStatus.textContent = 'Download currently unavailable. Missing censor-studio.zip package.';
+      downloadStatus.hidden = false;
+    }
+  }
+
+  downloadButtons.forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      if (btn.classList.contains('is-disabled')) {
+        event.preventDefault();
+        return;
+      }
+      setQuickStartOpen(true);
+      if (downloadStatus) {
+        downloadStatus.textContent = 'Starting download of censor-studio.zip — see Quick Start steps below.';
+        downloadStatus.hidden = false;
+      }
+    });
+  });
+
+  if (quickStartToggle) {
+    quickStartToggle.addEventListener('click', () => {
+      const isOpen = quickStartToggle.getAttribute('aria-expanded') === 'true';
+      setQuickStartOpen(!isOpen);
+    });
+  }
+
+  if (docsLink) {
+    docsLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      setQuickStartOpen(true);
+      quickStartDrawer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // Quick Start OS Tabs (Windows / macOS & Linux)
+  const osTabs = document.querySelectorAll('[data-os]');
+  const osPanels = document.querySelectorAll('[data-os-panel]');
+  osTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.os;
+      osTabs.forEach((item) => {
+        const active = item.dataset.os === target;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+      osPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.osPanel !== target;
+      });
+    });
+  });
+
+  // Mobile Menu Drawer
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      mobileDrawer.hidden = isOpen;
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileDrawer.hidden = true;
+      });
+    });
+  }
+
+  // FAQ Accordions
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    const panel = item.querySelector('.faq-panel');
+    const icon = item.querySelector('.faq-icon');
+    if (!trigger || !panel || !icon) return;
+
+    trigger.addEventListener('click', () => {
+      const currentlyOpen = item.classList.contains('is-open');
+
+      // Close other rows for compact accordion behavior
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        const otherTrigger = other.querySelector('.faq-trigger');
+        const otherPanel = other.querySelector('.faq-panel');
+        const otherIcon = other.querySelector('.faq-icon');
+        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        if (otherPanel) otherPanel.hidden = true;
+        if (otherIcon) otherIcon.textContent = '+';
+      });
+
+      if (!currentlyOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        icon.textContent = '−';
+      }
+    });
+  });
+
+  // Synced Hero Editor Video Preview
+  const video = document.getElementById('preview-video');
+  const mockupWrap = document.getElementById('mockup-wrap');
+  const reflectCanvas = document.getElementById('reflection-canvas');
+  const reflectCtx = reflectCanvas ? reflectCanvas.getContext('2d') : null;
+  const sampleCanvas = document.createElement('canvas');
+  sampleCanvas.width = 16;
+  sampleCanvas.height = 9;
+  const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+  const ccEl = document.getElementById('preview-cc');
+  const playBtn = document.getElementById('preview-play-btn');
+  const muteBtn = document.getElementById('preview-mute-btn');
+  const ccToggleBtn = document.getElementById('preview-cc-toggle');
+  const prevBtn = document.getElementById('preview-prev-btn');
+  const replayBtn = document.getElementById('preview-replay-btn');
+  const nextBtn = document.getElementById('preview-next-btn');
+  const scrubber = document.getElementById('preview-scrubber');
+  const scrubberFill = document.getElementById('preview-scrubber-fill');
+  const scrubberDot = document.getElementById('preview-scrubber-dot');
+  const timeEl = document.getElementById('preview-time');
+  const subTimeEl = document.getElementById('preview-sub-time');
+  const timelinePlayhead = document.getElementById('timeline-playhead');
+  const cueRows = Array.from(document.querySelectorAll('[data-cue-time]'));
+  const sideCues = Array.from(document.querySelectorAll('[data-cue-jump]'));
+
+  const SUBTITLE_CUES = [
+    { start: 4.8, end: 6.8, before: 'Call my father.', flag: '', after: '', row: 0 },
+    { start: 14.8, end: 16.0, before: 'Uncle be careful.', flag: '', after: '', row: 0 },
+    { start: 16.0, end: 17.5, before: "If you didn't want this wedding to take place...", flag: '', after: '', row: 0 },
+    { start: 17.5, end: 18.5, before: "...you could've intimated us earlier.", flag: '', after: '', row: 0 },
+    { start: 18.5, end: 22.3, before: 'How can anyone call the groom home and call him an ', flag: 'asshole', after: '?', row: 0 },
+    { start: 22.3, end: 25.5, before: 'Does my son look like an ', flag: 'asshole', after: '?', row: 1 },
+    { start: 25.5, end: 27.0, before: 'Tell me.', flag: '', after: '', row: 1 },
+    { start: 28.3, end: 30.8, before: "That's not what I meant.", flag: '', after: '', row: 1 },
+    { start: 30.8, end: 33.5, before: 'You should check the meaning first.', flag: '', after: '', row: 2 },
+    { start: 33.5, end: 35.0, before: 'It also means ', flag: 'stupid', after: '.', mild: true, row: 2 },
+    { start: 35.0, end: 37.3, before: "That's what that Secretary meant.", flag: '', after: '', row: 2 },
+    { start: 37.3, end: 38.8, before: 'He was just calling him ', flag: 'stupid', after: '.', mild: true, row: 2 },
+    { start: 38.8, end: 40.0, before: 'But why call the groom ', flag: 'stupid', after: ' as well?', mild: true, row: 2 },
+  ];
+
+  let activeRowIndex = 0;
+  let lastCueIdx = -2;
+  let didInitialSeek = false;
+
+  function formatMmSs(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mins = String(Math.floor(s / 60)).padStart(2, '0');
+    const secs = String(s % 60).padStart(2, '0');
+    return `${mins}:${secs}`;
+  }
+
+  function renderCue(cue) {
+    if (!ccEl) return;
+    if (!cue) {
+      ccEl.classList.add('is-empty');
+      ccEl.textContent = '\u00A0';
+      return;
+    }
+    ccEl.classList.remove('is-empty');
+    ccEl.textContent = '';
+    ccEl.appendChild(document.createTextNode(cue.before));
+    if (cue.flag) {
+      const span = document.createElement('span');
+      span.className = cue.mild ? 'cc-flag cc-flag--mild' : 'cc-flag';
+      span.textContent = cue.flag;
+      ccEl.appendChild(span);
+    }
+    if (cue.after) {
+      ccEl.appendChild(document.createTextNode(cue.after));
+    }
+  }
+
+  function setActiveRow(idx) {
+    activeRowIndex = idx;
+    cueRows.forEach((row, i) => {
+      row.classList.toggle('row-active', i === idx);
+    });
+    sideCues.forEach((item, i) => {
+      item.classList.toggle('is-active', i === idx);
+    });
+  }
+
+  function updateFloorReflection() {
+    if (!video || video.readyState < 2) return;
+    if (reflectCtx && reflectCanvas) {
+      reflectCtx.drawImage(video, 0, 0, reflectCanvas.width, reflectCanvas.height);
+    }
+    if (sampleCtx && mockupWrap) {
+      try {
+        sampleCtx.drawImage(video, 0, 0, 16, 9);
+        const data = sampleCtx.getImageData(0, 0, 16, 9).data;
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        const count = data.length / 4;
+        for (let i = 0; i < data.length; i += 4) {
+          rSum += data[i];
+          gSum += data[i + 1];
+          bSum += data[i + 2];
+        }
+        // Blend sampled frame color with warm Orange Glass base so floor reacts smoothly to scenes
+        const r = Math.min(255, Math.round((rSum / count) * 0.65 + 242 * 0.45));
+        const g = Math.min(255, Math.round((gSum / count) * 0.65 + 101 * 0.35));
+        const b = Math.min(255, Math.round((bSum / count) * 0.55 + 18 * 0.25));
+        mockupWrap.style.setProperty('--reflect-rgb', `${r}, ${g}, ${b}`);
+      } catch {
+        // Ignore security taint if opened in restricted context
+      }
+    }
+  }
+
+  function syncVideoUI() {
+    if (!video) return;
+    const t = video.currentTime || 0;
+    const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 39.4;
+    const pct = Math.min(100, Math.max(0, (t / dur) * 100));
+    if (scrubberFill) scrubberFill.style.width = `${pct}%`;
+    if (scrubberDot) scrubberDot.style.left = `${pct}%`;
+    if (timelinePlayhead) timelinePlayhead.style.left = `${pct}%`;
+    const formatted = formatMmSs(t);
+    if (timeEl) timeEl.textContent = `${formatted} / ${formatMmSs(dur)}`;
+    if (subTimeEl) subTimeEl.textContent = formatted;
+
+    const cueIdx = SUBTITLE_CUES.findIndex((c) => t >= c.start && t < c.end);
+    if (cueIdx !== lastCueIdx) {
+      lastCueIdx = cueIdx;
+      if (cueIdx === -1) {
+        renderCue(null);
+      } else {
+        const cue = SUBTITLE_CUES[cueIdx];
+        renderCue(cue);
+        setActiveRow(cue.row);
+      }
+    }
+    updateFloorReflection();
+  }
+
+  function jumpToRow(idx) {
+    if (!video || cueRows.length === 0) return;
+    const bounded = (idx + cueRows.length) % cueRows.length;
+    const targetTime = parseFloat(cueRows[bounded].dataset.cueTime || '0');
+    video.currentTime = targetTime;
+    lastCueIdx = -2;
+    syncVideoUI();
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  }
+
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const startAtDialogue = () => {
+      if (!didInitialSeek && video.readyState >= 2 && video.seekable.length > 0) {
+        didInitialSeek = true;
+        video.currentTime = 14.8;
+        syncVideoUI();
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    video.addEventListener('loadeddata', startAtDialogue);
+    video.addEventListener('canplay', startAtDialogue);
+    video.addEventListener('timeupdate', syncVideoUI);
+    video.addEventListener('seeked', syncVideoUI);
+
+    if (video.readyState >= 2) {
+      startAtDialogue();
+    }
+
+    setInterval(syncVideoUI, 90);
+
+    video.addEventListener('play', () => {
+      if (playBtn) playBtn.textContent = '❚❚';
+    });
+
+    video.addEventListener('pause', () => {
+      if (playBtn) playBtn.textContent = '▶';
+    });
+  }
+
+  if (playBtn && video) {
+    playBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }
+
+  if (muteBtn && video) {
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+    });
+  }
+
+  if (ccToggleBtn && ccEl) {
+    ccToggleBtn.addEventListener('click', () => {
+      ccEl.hidden = !ccEl.hidden;
+      ccToggleBtn.classList.toggle('is-off', ccEl.hidden);
+    });
+  }
+
+  if (scrubber && video) {
+    scrubber.addEventListener('click', (event) => {
+      const rect = scrubber.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      video.currentTime = ratio * (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 39.4);
+      lastCueIdx = -2;
+      syncVideoUI();
+    });
+  }
+
+  cueRows.forEach((row, idx) => {
+    row.addEventListener('click', () => jumpToRow(idx));
+  });
+
+  sideCues.forEach((item) => {
+    item.addEventListener('click', () => {
+      if (!video) return;
+      const targetTime = parseFloat(item.dataset.cueJump || '0');
+      const rowIdx = parseInt(item.dataset.rowIdx || '0', 10);
+      video.currentTime = targetTime;
+      lastCueIdx = -2;
+      setActiveRow(rowIdx);
+      sideCues.forEach((c) => c.classList.toggle('is-active', c === item));
+      syncVideoUI();
+      if (video.paused) video.play().catch(() => {});
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => jumpToRow(activeRowIndex - 1));
+  if (replayBtn) replayBtn.addEventListener('click', () => jumpToRow(activeRowIndex));
+  if (nextBtn) nextBtn.addEventListener('click', () => jumpToRow(activeRowIndex + 1));
+
+  verifyDownloadAsset();
+});
+

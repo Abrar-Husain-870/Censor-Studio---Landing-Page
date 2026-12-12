@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Censor Studio — Watch Anything With Anyone. Local Video Cleanup.</title>
+  <meta
+    name="description"
+    content="A 100% local, zero-cost desktop app that scans movies and web series for profanity, lets you preview and fine-tune every timestamp, and exports full-quality censored videos."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <!-- Ambient radial lighting matching reference -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top-bar"></div>
+    <div class="ambient-glow ambient-glow--hero"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+  </div>
+
+  <!-- SECTION A: NAVIGATION BAR -->
+  <header class="navbar-wrap">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Censor Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#ai-privacy">AI &amp; Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="./censor-studio.zip"
+          class="btn-glossy btn-nav js-download-trigger"
+          download="censor-studio.zip"
+          data-download-btn
+        >
+          <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download .zip</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          id="mobile-menu-btn"
+        >
+          <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer container" id="mobile-drawer" hidden>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#ai-privacy">AI &amp; Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="./censor-studio.zip" class="btn-glossy js-download-trigger" download="censor-studio.zip" data-download-btn>
+        Download Censor Studio (.zip)
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION B: HERO -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <!-- Left Column -->
+        <div class="hero-copy">
+          <div class="status-pill">
+            <svg class="icon-13 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Local · $0</span>
+          </div>
+
+          <h1 class="hero-title">
+            Watch Anything<br />
+            With Anyone.<br />
+            <span class="text-orange-accent">Clean Up Any Movie<br />or Series in Seconds.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            A 100% local, zero-cost desktop app that scans movies and web series for profanity, lets you preview and fine-tune every timestamp, and exports full-quality censored videos without uploading gigabytes to the cloud.
+          </p>
+
+          <div class="hero-cta-wrap">
+            <a
+              href="./censor-studio.zip"
+              class="btn-glossy btn-hero js-download-trigger"
+              download="censor-studio.zip"
+              data-download-btn
+            >
+              <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Censor Studio (.zip)</span>
+            </a>
+
+            <div class="hero-meta-row">
+              <span class="hero-meta">Windows / macOS / Linux · Runs Locally · $0 Forever</span>
+              <button
+                type="button"
+                class="quick-start-toggle"
+                id="quick-start-toggle"
+                aria-expanded="false"
+                aria-controls="quick-start-drawer"
+              >
+                <span>Quick Start Guide</span>
+                <span class="toggle-caret" aria-hidden="true">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="download-status" id="download-status" role="status" aria-live="polite" hidden></p>
+
+          <!-- Clean collapsible Quick Start drawer right below CTA -->
+          <div class="quick-start-drawer" id="quick-start-drawer" hidden>
+            <div class="quick-start__top">
+              <span class="quick-start__heading">Quick Start (Portable ZIP)</span>
+              <div class="os-tabs" role="tablist" aria-label="Operating System">
+                <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-os="windows">Windows</button>
+                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="unix">macOS / Linux</button>
+              </div>
+            </div>
+
+            <ol class="quick-start__steps" data-os-panel="windows">
+              <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
+              <li><span class="qs-num">2</span> Double-click <code>start.bat</code></li>
+              <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
+            </ol>
+
+            <ol class="quick-start__steps" data-os-panel="unix" hidden>
+              <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
+              <li><span class="qs-num">2</span> Run <code>./start.sh</code> in Terminal</li>
+              <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
+            </ol>
+
+            <p class="quick-start__reqs">
+              Requires Python 3.10+ &amp; FFmpeg (auto-detected or in <code>bin/</code>) · No NVIDIA GPU required · 100% offline-capable
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Angled Dark Workstation Mockup matching updated UI -->
+        <div class="hero-mockup-wrap" id="mockup-wrap">
+          <div class="mockup-stage">
+            <div class="mockup-frame" aria-label="Censor Studio application interface preview">
+              <!-- Main Workspace -->
+              <div class="app-main">
+                <!-- Top Command Bar -->
+                <div class="app-topbar">
+                  <div class="app-topbar__left">
+                    <span class="app-dot" aria-hidden="true"></span>
+                    <span class="app-title">Censor Studio</span>
+                    <span class="app-dir-pill">
+                      <span class="dir-tag">DIR</span>
+                      <span class="dir-path">C:\Users\husai\Downloads\Panchayat Season 1...</span>
+                      <span class="dir-caret">▾</span>
+                    </span>
+                    <span class="app-chip-btn">Scan Folder</span>
+                    <span class="app-chip-btn">YouTube URL</span>
+                  </div>
+                  <div class="app-topbar__actions">
+                    <span class="app-chip-btn">Settings</span>
+                    <span class="app-chip-btn">CSV</span>
+                    <span class="app-export-btn">Export Clean Media</span>
+                  </div>
+                </div>
+
+                  <!-- Upper Split: Video + Timeline (Left) | Episodes & Cues (Right) -->
+                  <div class="app-upper-grid">
+                    <!-- Left Player + Timeline Column -->
+                    <div class="app-player-col">
+                      <div class="app-video-screen">
+                        <video
+                          id="preview-video"
+                          class="scene-img"
+                          src="./assets/preview-clip.mp4?v=7"
+                          poster="./assets/preview-scene.jpg"
+                          autoplay
+                          loop
+                          muted
+                          playsinline
+                        ></video>
+                        <div class="scene-scrim" aria-hidden="true"></div>
+                        <div class="scene-cc" id="preview-cc">
+                          Uncle be careful.
+                        </div>
+                        <div class="scene-hud-bar">
+                          <div class="hud-pill hud-pill--left">
+                            <button type="button" class="hud-circle-btn" id="preview-play-btn" aria-label="Pause or play preview">❚❚</button>
+                            <button type="button" class="hud-circle-btn" id="preview-mute-btn" aria-label="Mute or unmute preview">🔇</button>
+                            <div class="scrubber-bar" id="preview-scrubber">
+                              <span class="scrubber-fill" id="preview-scrubber-fill"></span>
+                              <span class="scrubber-dot" id="preview-scrubber-dot"></span>
+                            </div>
+                            <span class="time-mini" id="preview-time">00:14 / 00:39</span>
+                          </div>
+                          <div class="hud-pill hud-pill--right">
+                            <button type="button" class="hud-cc-btn" id="preview-cc-toggle">CC</button>
+                            <span class="hud-circle-btn" aria-hidden="true">⛶</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="player-subbar">
+                        <span class="player-ep-label">Ep 5 — Panchayat S01E05 Hindi 1080p...</span>
+                        <div class="player-nav-btns">
+                          <span class="mini-time-pill" id="preview-sub-time">00:14</span>
+                          <button type="button" class="mini-pill is-clickable" id="preview-prev-btn">← Prev</button>
+                          <button type="button" class="mini-pill is-clickable" id="preview-replay-btn">↻ Replay Cue</button>
+                          <button type="button" class="mini-pill is-clickable" id="preview-next-btn">Next →</button>
+                        </div>
+                      </div>
+
+                      <!-- Visual Timeline Bar -->
+                      <div class="timeline-card">
+                        <div class="timeline-strip">
+                          <span class="tl-tick tl-tick--mild" style="left: 14%;"></span>
+                          <span class="tl-tick tl-tick--mild" style="left: 26%;"></span>
+                          <span class="tl-tick tl-tick--mild" style="left: 34%;"></span>
+                          <span class="tl-tick tl-tick--sev" style="left: 47%;"></span>
+                          <span class="tl-tick tl-tick--sev" style="left: 57%;"></span>
+                          <span class="tl-tick tl-tick--mod" style="left: 72%;"></span>
+                          <span class="tl-tick tl-tick--mild" style="left: 85%;"></span>
+                          <div class="tl-playhead" id="timeline-playhead" style="left: 38%;"></div>
+                        </div>
+                        <p class="timeline-note">
+                          Preview loads ~12–14s clips centered on each word (6s before &amp; after) &amp; overlay subtitles for speed only — final export keeps full video length intact.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Right Tabbed Inspector Column -->
+                    <div class="app-side-col">
+                      <div class="inspector-tabs">
+                        <span class="insp-tab insp-tab--active">≡ Episodes &amp; Cues</span>
+                        <span class="insp-tab">🎛 Censor &amp; AI</span>
+                      </div>
+
+                      <div class="insp-section">
+                        <div class="side-head">
+                          <span>EPISODES</span>
+                          <span class="side-count">10 flags across 1 files</span>
+                        </div>
+                        <div class="ep-pill-active">
+                          <span>Ep 5</span>
+                          <span class="ep-num-badge">10</span>
+                        </div>
+                      </div>
+
+                      <div class="kpi-row">
+                        <div class="kpi-box">
+                          <span class="kpi-label"><span class="dot dot--mild"></span> MILD</span>
+                          <strong class="kpi-val">7</strong>
+                        </div>
+                        <div class="kpi-box">
+                          <span class="kpi-label"><span class="dot dot--mod"></span> MODERATE</span>
+                          <strong class="kpi-val">1</strong>
+                        </div>
+                        <div class="kpi-box">
+                          <span class="kpi-label"><span class="dot dot--sev"></span> SEVERE</span>
+                          <strong class="kpi-val">2</strong>
+                        </div>
+                      </div>
+
+                      <div class="cues-box">
+                        <div class="side-head">
+                          <span>FLAGGED CUES</span>
+                          <span class="side-count">Click to seek</span>
+                        </div>
+                        <div class="cue-list">
+                          <button type="button" class="cue-item is-active" data-cue-jump="18.6" data-row-idx="0">
+                            <div class="cue-item__top">
+                              <span class="cue-ts"><span class="dot dot--sev"></span> 00:00:18,600</span>
+                              <span class="cue-dur">2.76s</span>
+                            </div>
+                            <div class="cue-word">asshole</div>
+                            <p class="cue-item__sub">How can anyone call the groom home and call him an asshole?</p>
+                          </button>
+
+                          <button type="button" class="cue-item" data-cue-jump="22.5" data-row-idx="1">
+                            <div class="cue-item__top">
+                              <span class="cue-ts"><span class="dot dot--sev"></span> 00:00:22,500</span>
+                              <span class="cue-dur">1.80s</span>
+                            </div>
+                            <div class="cue-word">asshole</div>
+                            <p class="cue-item__sub">Does my son look like an asshole?</p>
+                          </button>
+
+                          <button type="button" class="cue-item" data-cue-jump="33.6" data-row-idx="2">
+                            <div class="cue-item__top">
+                              <span class="cue-ts"><span class="dot dot--mild"></span> 00:00:33,600</span>
+                              <span class="cue-dur">1.50s</span>
+                            </div>
+                            <div class="cue-word">stupid</div>
+                            <p class="cue-item__sub">It also means stupid.</p>
+                          </button>
+
+                          <button type="button" class="cue-item" data-cue-jump="37.5" data-row-idx="2">
+                            <div class="cue-item__top">
+                              <span class="cue-ts"><span class="dot dot--mild"></span> 00:00:37,500</span>
+                              <span class="cue-dur">1.30s</span>
+                            </div>
+                            <div class="cue-word">stupid</div>
+                            <p class="cue-item__sub">He was just calling him stupid.</p>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Lower Audit Table -->
+                  <div class="app-lower-panel">
+                    <div class="filter-bar">
+                      <span class="filter-input">Filter by word, Hindi, or sentence...</span>
+                      <div class="filter-chips">
+                        <span class="mini-pill">Select All</span>
+                        <span class="mini-pill">Clear</span>
+                        <span class="mini-pill">Severe + Moderate</span>
+                      </div>
+                      <span class="selected-count">8 of 10 selected for removal</span>
+                      <span class="mini-pill">⤢ Expand</span>
+                    </div>
+
+                    <div class="audit-table-wrap">
+                      <table class="audit-table">
+                        <thead>
+                          <tr>
+                            <th><span class="chk-on">✓</span></th>
+                            <th>EPISODE</th>
+                            <th>TIMESTAMP / PRECISION</th>
+                            <th>ORIGINAL WORD</th>
+                            <th>HINDI CONTEXT</th>
+                            <th>MILD SUB</th>
+                            <th>CONTEXT / SENTENCE</th>
+                            <th>CENSOR ACTION</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="row-active is-clickable" data-cue-time="18.6" data-row-idx="0">
+                            <td><span class="chk-on">✓</span></td>
+                            <td><span class="ep-td-pill">Ep 5</span></td>
+                            <td>
+                              <div class="ts-cell">
+                                <span class="ts-orange">00:00:18,600</span> <span class="ts-dur">2.76s</span>
+                              </div>
+                              <div class="prec-row">
+                                <span class="prec-lbl">S</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                                <span class="prec-lbl">E</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                              </div>
+                            </td>
+                            <td><span class="word-pill"><span class="dot dot--sev"></span> asshole</span></td>
+                            <td class="muted-td">gaand ka chhed</td>
+                            <td class="mild-td-em">jerk</td>
+                            <td class="ctx-td">...call him an <span class="ctx-hi">asshole</span> ?</td>
+                            <td><span class="act-drop">Mute ▾</span></td>
+                          </tr>
+                          <tr class="is-clickable" data-cue-time="22.5" data-row-idx="1">
+                            <td><span class="chk-on">✓</span></td>
+                            <td><span class="ep-td-pill">Ep 5</span></td>
+                            <td>
+                              <div class="ts-cell">
+                                <span class="ts-orange">00:00:22,500</span> <span class="ts-dur">1.80s</span>
+                              </div>
+                              <div class="prec-row">
+                                <span class="prec-lbl">S</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                                <span class="prec-lbl">E</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                              </div>
+                            </td>
+                            <td><span class="word-pill"><span class="dot dot--sev"></span> asshole</span></td>
+                            <td class="muted-td">gaand ka chhed</td>
+                            <td class="mild-td-em">jerk</td>
+                            <td class="ctx-td">Does my son look like an <span class="ctx-hi">asshole</span> ?</td>
+                            <td><span class="act-drop">Default ▾</span></td>
+                          </tr>
+                          <tr class="is-clickable" data-cue-time="33.6" data-row-idx="2">
+                            <td><span class="chk-off"></span></td>
+                            <td><span class="ep-td-pill">Ep 5</span></td>
+                            <td>
+                              <div class="ts-cell">
+                                <span class="ts-orange">00:00:33,600</span> <span class="ts-dur">1.50s</span>
+                              </div>
+                              <div class="prec-row">
+                                <span class="prec-lbl">S</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                                <span class="prec-lbl">E</span><span class="prec-btn">−</span><span class="prec-btn">+</span>
+                              </div>
+                            </td>
+                            <td><span class="word-pill"><span class="dot dot--mild"></span> stupid</span></td>
+                            <td class="muted-td">bewakoof aadmi</td>
+                            <td class="mild-td-em">silly</td>
+                            <td class="ctx-td">It also means <span class="ctx-hi-mild">stupid</span> .</td>
+                            <td><span class="act-drop">Keep ▾</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+            </div>
+
+          <!-- Responsive Video-Sensitive Floor Reflection -->
+          <div class="mockup-floor-reflection" aria-hidden="true">
+            <div class="reflection-rim"></div>
+            <div class="reflection-body">
+              <canvas id="reflection-canvas" class="reflection-canvas" width="240" height="90"></canvas>
+              <div class="reflection-ui-ghost">
+                <div class="ghost-row ghost-row--active"></div>
+                <div class="ghost-row"></div>
+                <div class="ghost-row"></div>
+              </div>
+            </div>
+            <div class="floor-light-pool"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Compact Trust Indicators -->
+      <div class="trust-bar" aria-label="Product guarantees">
+        <div class="trust-item">
+          <svg class="icon-18 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+          <span>100% Offline<br />&amp; Private</span>
+        </div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <div class="trust-item">
+          <svg class="icon-18 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Zero Video Quality<br />Loss (-c:v copy)</span>
+        </div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <div class="trust-item">
+          <svg class="icon-18 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            <line x1="3" y1="3" x2="21" y2="21" />
+          </svg>
+          <span>No Cloud<br />Uploads</span>
+        </div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <div class="trust-item">
+          <svg class="icon-18 text-warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 12 20 22 4 22 4 12" />
+            <rect x="2" y="7" width="20" height="5" />
+            <line x1="12" y1="22" x2="12" y2="7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+          </svg>
+          <span>Free Forever</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: WHY LOCAL BEATS CLOUD -->
+    <section class="section container" id="ai-privacy">
+      <div class="local-banner">
+        <div class="local-banner__art" aria-hidden="true">
+          <div class="shield-glow"></div>
+          <div class="orbital-ellipse orbital-ellipse--1"></div>
+          <div class="orbital-ellipse orbital-ellipse--2"></div>
+          <svg class="shield-svg" viewBox="0 0 96 96" fill="none">
+            <defs>
+              <linearGradient id="shieldMain" x1="16" y1="10" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFA23A" />
+                <stop offset="55%" stop-color="#F2650A" />
+                <stop offset="100%" stop-color="#8B2F0B" />
+              </linearGradient>
+              <linearGradient id="shieldInner" x1="24" y1="16" x2="72" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B1909" />
+                <stop offset="100%" stop-color="#140905" />
+              </linearGradient>
+            </defs>
+            <path d="M48 10L18 22V44C18 64.5 30.8 81.6 48 86C65.2 81.6 78 64.5 78 44V22L48 10Z" fill="url(#shieldMain)" />
+            <path d="M48 16L23 26V44C23 61.5 33.8 76.2 48 80C62.2 76.2 73 61.5 73 44V26L48 16Z" fill="url(#shieldInner)" stroke="#F5B963" stroke-opacity="0.35" stroke-width="1.2" />
+            <rect x="37" y="45" width="22" height="17" rx="3.5" fill="#101012" stroke="#F5B963" stroke-width="1.8" />
+            <path d="M42 45V39C42 35.7 44.7 33 48 33C51.3 33 54 35.7 54 39V45" stroke="#F5B963" stroke-width="2" stroke-linecap="round" />
+            <circle cx="48" cy="53.5" r="2" fill="#FF8800" />
+          </svg>
+        </div>
+
+        <div class="local-banner__copy">
+          <h2>Why Local Beats Cloud?</h2>
+          <p>
+            No 20+ GB uploads. No privacy risks. Instant processing on your own machine.
+          </p>
+        </div>
+
+        <ul class="local-banner__points">
+          <li>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span>100% Private &amp; Secure</span>
+          </li>
+          <li>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span>Instant Results</span>
+          </li>
+          <li>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span>No Internet Required</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Smart 3-Tier YouTube Detection Callout -->
+      <div class="tier-callout">
+        <div class="tier-callout__head">
+          <span class="tier-badge">YT</span>
+          <h3>Smart 3-Tier YouTube Detection <span>(Zero Wasted Credits)</span></h3>
+        </div>
+        <div class="tier-grid">
+          <div class="tier-item">
+            <div class="tier-item__title">Tier 1 — Manual Subtitles <span class="tier-tag tier-tag--free">$0 · Instant</span></div>
+            <p>Uses creator captions when available.</p>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item__title">Tier 2 — Auto-Captions Hybrid <span class="tier-tag tier-tag--free">$0</span></div>
+            <p>Cleans rolling captions and flags YouTube's <code>[ __ ]</code> markers automatically.</p>
+          </div>
+          <div class="tier-item">
+            <div class="tier-item__title">Tier 3 — Full-Audio AI <span class="tier-tag">Fallback</span></div>
+            <p>Only runs when no captions exist — Local CPU ($0) or Groq BYOK.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: FEATURE GRID -->
+    <section class="section container" id="features">
+      <div class="lined-heading">
+        <span class="heading-line heading-line--left" aria-hidden="true"></span>
+        <h2>Powerful Features. Simple Experience.</h2>
+        <span class="heading-line heading-line--right" aria-hidden="true"></span>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5" />
+              <path d="M2 11h20v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7z" />
+              <path d="m7 4 3 7" />
+              <path d="m14 4 3 7" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Censor Modes &amp; Ambient Sounds</h3>
+            <p>Mute, Bleep, Nature, Rain, Village + more</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Visual Timeline &amp; Live Preview</h3>
+            <p>See the effect in real-time with CC subtitles</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <circle cx="9" cy="6" r="2" fill="currentColor" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <circle cx="15" cy="12" r="2" fill="currentColor" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="10" cy="18" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Manual S −/+ E −/+ Trimmer</h3>
+            <p>100ms click, 25ms with Shift</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="1.5" />
+              <rect x="10" y="10" width="4" height="4" />
+              <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Hybrid AI Precision</h3>
+            <p>faster-whisper CPU + Groq BYOK</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>Flexible Export &amp; Clean .srt</h3>
+            <p>Video + Audio, Subtitles Only, Audio Only (.m4a), or All</p>
+          </div>
+        </article>
+
+        <article
+          class="feature-card feature-card--has-tip"
+          tabindex="0"
+          data-tooltip="Probes manual subs, auto-captions ([ __ ] hybrid), or AI fallback before downloading — saving AI credits."
+        >
+          <div class="feature-icon">
+            <svg class="icon-22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="4" />
+              <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="feature-body">
+            <h3>YouTube URL Import</h3>
+            <p>Pick quality (up to 1080p) + 3-tier smart detection</p>
+          </div>
+          <div class="feature-tooltip" role="tooltip">
+            Probes manual subs, auto-captions (<code>[ __ ]</code> hybrid), or AI fallback before downloading — saving AI credits.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION E: HOW IT WORKS -->
+    <section class="section container" id="how-it-works">
+      <div class="lined-heading">
+        <span class="heading-line heading-line--left" aria-hidden="true"></span>
+        <h2>How It Works</h2>
+        <span class="heading-line heading-line--right" aria-hidden="true"></span>
+      </div>
+
+      <div class="workflow-shell">
+        <div class="workflow-step">
+          <span class="step-circle">1</span>
+          <div class="workflow-content">
+            <div class="workflow-title-row">
+              <svg class="icon-18 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              <h3>Scan Folder or YouTube URL</h3>
+            </div>
+            <p>Point to local .mkv/.mp4/.srt files, or paste a YouTube link and pick your download quality.</p>
+          </div>
+        </div>
+
+        <div class="workflow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <polyline points="14 6 20 12 14 18" />
+          </svg>
+        </div>
+
+        <div class="workflow-step">
+          <span class="step-circle">2</span>
+          <div class="workflow-content">
+            <div class="workflow-title-row">
+              <svg class="icon-18 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <polygon points="10 7 15 10 10 13 10 7" fill="currentColor" stroke="none" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              <h3>Audit, Preview &amp; Fine-Tune</h3>
+            </div>
+            <p>Review flagged words, adjust timestamps, and preview.</p>
+          </div>
+        </div>
+
+        <div class="workflow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <polyline points="14 6 20 12 14 18" />
+          </svg>
+        </div>
+
+        <div class="workflow-step">
+          <span class="step-circle">3</span>
+          <div class="workflow-content">
+            <div class="workflow-title-row">
+              <svg class="icon-18 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <h3>Export Clean Media</h3>
+            </div>
+            <p>Export Video &amp; Audio, Subtitles Only (.srt), Audio Only (.m4a), or Everything.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F & G: FAQ + FINAL DOWNLOAD CTA -->
+    <section class="section container" id="faq">
+      <div class="bottom-grid">
+        <!-- FAQ Accordion -->
+        <div class="faq-col">
+          <h2 class="faq-heading">Frequently Asked Questions</h2>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does it require a GPU?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>No. Standard subtitle scanning works locally on any CPU without a GPU. Optional word-level AI alignment also runs on CPU via faster-whisper int8.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does it upload my movies?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>No. All scanning, previewing, and exporting runs locally on your machine. Only if you choose to enable the optional Groq API key are short audio clips sent for transcription.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Is it free?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>Yes — 100% free forever with no subscriptions, accounts, or watermarks.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does it reduce video quality?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>No. Mute, Bleep, and Ambient modes copy the original video stream bit-for-bit using FFmpeg (-c:v copy) without re-encoding.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION G: FINAL DOWNLOAD CTA -->
+        <aside class="cta-card" id="download">
+          <div class="cta-top-row">
+            <div class="cta-reel-art" aria-hidden="true">
+              <div class="reel-glow"></div>
+              <div class="orbital-ellipse orbital-ellipse--reel"></div>
+              <svg class="reel-svg" viewBox="0 0 110 110" fill="none">
+                <defs>
+                  <linearGradient id="reelMain" x1="16" y1="16" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFA942" />
+                    <stop offset="55%" stop-color="#F2650A" />
+                    <stop offset="100%" stop-color="#7D290A" />
+                  </linearGradient>
+                </defs>
+                <circle cx="55" cy="55" r="36" fill="url(#reelMain)" fill-opacity="0.22" stroke="url(#reelMain)" stroke-width="2.6" />
+                <circle cx="55" cy="55" r="30" fill="#2A1207" stroke="#F5B963" stroke-opacity="0.35" stroke-width="1" />
+                <circle cx="55" cy="55" r="9" fill="#140905" stroke="#F5B963" stroke-width="2" />
+                <circle cx="55" cy="31" r="6.5" fill="#120804" stroke="#F2650A" stroke-width="1.6" />
+                <circle cx="55" cy="79" r="6.5" fill="#120804" stroke="#F2650A" stroke-width="1.6" />
+                <circle cx="31" cy="55" r="6.5" fill="#120804" stroke="#F2650A" stroke-width="1.6" />
+                <circle cx="79" cy="55" r="6.5" fill="#120804" stroke="#F2650A" stroke-width="1.6" />
+                <circle cx="38" cy="38" r="5" fill="#120804" stroke="#F2650A" stroke-width="1.4" />
+                <circle cx="72" cy="72" r="5" fill="#120804" stroke="#F2650A" stroke-width="1.4" />
+              </svg>
+            </div>
+
+            <div class="cta-text-col">
+              <h2>Take Control<br />of Your Content</h2>
+              <p class="cta-sub">Clean. Private. Powerful.</p>
+            </div>
+          </div>
+
+          <a
+            href="./censor-studio.zip"
+            class="btn-glossy btn-cta-full js-download-trigger"
+            download="censor-studio.zip"
+            data-download-btn
+          >
+            <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download Censor Studio (.zip)</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION H: FOOTER -->
+  <footer class="footer">
+    <div class="footer-glow-line" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Censor Studio</span>
+        <span class="footer-divider" aria-hidden="true">|</span>
+        <span class="footer-local">Local · $0</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#download" class="footer-link-icon">
+          <svg class="icon-16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#how-it-works" id="docs-link">Docs</a>
+        <a href="#faq">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Exclude raw root screen recording (compressed clip is in landing/assets/preview-clip.mp4)
+/Recording*.mp4
+.DS_Store
+Thumbs.db
