@@ -1,5 +1,6 @@
-# Exclude raw root screen recording (compressed clip is in landing/assets/preview-clip.mp4)
+# Exclude raw root media and local test outputs
 /Recording*.mp4
+/Panchayat*.m4a
+/preview-clip-clean-test.mp4
 .DS_Store
 Thumbs.db
-

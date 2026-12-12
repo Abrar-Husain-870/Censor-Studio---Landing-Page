@@ -1045,13 +1045,23 @@ button.mini-pill:hover {
   position: absolute;
   top: 2px;
   bottom: 2px;
-  width: 2.5px;
+  width: 3px;
+  padding: 0;
+  border: none;
   border-radius: 2px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.14s ease;
+}
+
+.tl-tick:hover {
+  transform: translateX(-50%) scaleY(1.22);
 }
 
 .tl-tick--mild { background: var(--sev-mild); box-shadow: 0 0 6px rgba(212, 160, 60, 0.55); }
 .tl-tick--mod { background: var(--sev-mod); box-shadow: 0 0 6px rgba(240, 120, 33, 0.55); }
-.tl-tick--sev { background: var(--sev-severe); box-shadow: 0 0 6px rgba(224, 79, 95, 0.6); }
+.tl-tick--sev { background: var(--sev-severe); box-shadow: 0 0 6px rgba(224, 79, 95, 0.65); }
 
 .tl-playhead {
   position: absolute;
@@ -1059,6 +1069,8 @@ button.mini-pill:hover {
   bottom: -2px;
   width: 1.5px;
   background: var(--orange-primary);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .tl-playhead::before {

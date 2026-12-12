@@ -208,7 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const subTimeEl = document.getElementById('preview-sub-time');
   const timelinePlayhead = document.getElementById('timeline-playhead');
   const cueRows = Array.from(document.querySelectorAll('[data-cue-time]'));
-  const sideCues = Array.from(document.querySelectorAll('[data-cue-jump]'));
+  const sideCues = Array.from(document.querySelectorAll('.cue-item[data-cue-jump]'));
+  const jumpControls = Array.from(document.querySelectorAll('[data-cue-jump]'));
 
   const SUBTITLE_CUES = [
     { start: 4.8, end: 6.8, before: 'Call my father.', flag: '', after: '', row: 0 },
@@ -408,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     row.addEventListener('click', () => jumpToRow(idx));
   });
 
-  sideCues.forEach((item) => {
+  jumpControls.forEach((item) => {
     item.addEventListener('click', () => {
       if (!video) return;
       const targetTime = parseFloat(item.dataset.cueJump || '0');
@@ -416,7 +417,6 @@ document.addEventListener('DOMContentLoaded', () => {
       video.currentTime = targetTime;
       lastCueIdx = -2;
       setActiveRow(rowIdx);
-      sideCues.forEach((c) => c.classList.toggle('is-active', c === item));
       syncVideoUI();
       if (video.paused) video.play().catch(() => {});
     });
