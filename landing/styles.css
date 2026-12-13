@@ -2523,6 +2523,65 @@ button.mini-pill:hover {
   font-size: 0.9rem;
 }
 
+.support-strip {
+  margin-top: 20px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(19, 17, 16, 0.88);
+  border: 1px solid var(--border-warm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.support-strip__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.support-strip__text strong {
+  color: var(--text-primary);
+}
+
+.support-mail-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--warm-highlight);
+}
+
+.support-mail-link:hover {
+  text-decoration: underline;
+}
+
+.support-strip__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.support-mail-btn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--warm-highlight);
+  background: rgba(255, 136, 0, 0.1);
+  border: 1px solid rgba(255, 136, 0, 0.28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.support-mail-btn:hover {
+  border-color: var(--border-warm-active);
+  background: rgba(255, 136, 0, 0.18);
+}
+
 /* SECTION H: FOOTER */
 .footer {
   position: relative;
@@ -2567,10 +2626,17 @@ button.mini-pill:hover {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 22px;
   font-size: 0.84rem;
   color: var(--text-secondary);
+}
+
+.footer-mail-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--warm-highlight);
 }
 
 .footer-links a:hover {
