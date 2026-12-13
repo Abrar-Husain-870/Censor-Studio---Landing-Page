@@ -193,11 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const video = document.getElementById('preview-video');
   const mockupWrap = document.getElementById('mockup-wrap');
   const reflectCanvas = document.getElementById('reflection-canvas');
-  const reflectCtx = reflectCanvas ? reflectCanvas.getContext('2d') : null;
-  const sampleCanvas = document.createElement('canvas');
-  sampleCanvas.width = 16;
-  sampleCanvas.height = 9;
-  const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+  const reflectCtx = reflectCanvas ? reflectCanvas.getContext('2d', { alpha: false }) : null;
   const ccEl = document.getElementById('preview-cc');
   const playBtn = document.getElementById('preview-play-btn');
   const muteBtn = document.getElementById('preview-mute-btn');
@@ -234,6 +230,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeRowIndex = 0;
   let lastCueIdx = -2;
   let didInitialSeek = false;
+  let lastFormattedTime = '';
+  let lastProgressKey = '';
+  let lastReflectionAt = 0;
+  let syncRafId = 0;
+  let isMockupVisible = true;
 
   function formatMmSs(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -273,46 +274,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function updateFloorReflection() {
-    if (!video || video.readyState < 2) return;
-    if (reflectCtx && reflectCanvas) {
-      reflectCtx.drawImage(video, 0, 0, reflectCanvas.width, reflectCanvas.height);
-    }
-    if (sampleCtx && mockupWrap) {
-      try {
-        sampleCtx.drawImage(video, 0, 0, 16, 9);
-        const data = sampleCtx.getImageData(0, 0, 16, 9).data;
-        let rSum = 0;
-        let gSum = 0;
-        let bSum = 0;
-        const count = data.length / 4;
-        for (let i = 0; i < data.length; i += 4) {
-          rSum += data[i];
-          gSum += data[i + 1];
-          bSum += data[i + 2];
-        }
-        // Blend sampled frame color with warm Orange Glass base so floor reacts smoothly to scenes
-        const r = Math.min(255, Math.round((rSum / count) * 0.65 + 242 * 0.45));
-        const g = Math.min(255, Math.round((gSum / count) * 0.65 + 101 * 0.35));
-        const b = Math.min(255, Math.round((bSum / count) * 0.55 + 18 * 0.25));
-        mockupWrap.style.setProperty('--reflect-rgb', `${r}, ${g}, ${b}`);
-      } catch {
-        // Ignore security taint if opened in restricted context
-      }
-    }
+  function updateFloorReflection(now, force) {
+    if (!video || video.readyState < 2 || !reflectCtx || !reflectCanvas) return;
+    if (!force && now - lastReflectionAt < 66) return;
+    lastReflectionAt = now;
+    reflectCtx.drawImage(video, 0, 0, reflectCanvas.width, reflectCanvas.height);
   }
 
-  function syncVideoUI() {
+  function syncVideoUI(forceReflection = false) {
     if (!video) return;
     const t = video.currentTime || 0;
     const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 39.4;
-    const pct = Math.min(100, Math.max(0, (t / dur) * 100));
-    if (scrubberFill) scrubberFill.style.width = `${pct}%`;
-    if (scrubberDot) scrubberDot.style.left = `${pct}%`;
-    if (timelinePlayhead) timelinePlayhead.style.left = `${pct}%`;
+    const ratio = Math.min(1, Math.max(0, t / dur));
+    const pct = ratio * 100;
+    const progressKey = pct.toFixed(2);
+
+    if (progressKey !== lastProgressKey || forceReflection) {
+      lastProgressKey = progressKey;
+      if (scrubberFill) scrubberFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (scrubberDot) scrubberDot.style.left = `${progressKey}%`;
+      if (timelinePlayhead) timelinePlayhead.style.left = `${progressKey}%`;
+    }
+
     const formatted = formatMmSs(t);
-    if (timeEl) timeEl.textContent = `${formatted} / ${formatMmSs(dur)}`;
-    if (subTimeEl) subTimeEl.textContent = formatted;
+    if (formatted !== lastFormattedTime || forceReflection) {
+      lastFormattedTime = formatted;
+      if (timeEl) timeEl.textContent = `${formatted} / ${formatMmSs(dur)}`;
+      if (subTimeEl) subTimeEl.textContent = formatted;
+    }
 
     const cueIdx = SUBTITLE_CUES.findIndex((c) => t >= c.start && t < c.end);
     if (cueIdx !== lastCueIdx) {
@@ -325,7 +314,26 @@ document.addEventListener('DOMContentLoaded', () => {
         setActiveRow(cue.row);
       }
     }
-    updateFloorReflection();
+    updateFloorReflection(performance.now(), forceReflection);
+  }
+
+  function stopSyncLoop() {
+    if (syncRafId) {
+      cancelAnimationFrame(syncRafId);
+      syncRafId = 0;
+    }
+  }
+
+  function syncLoopTick() {
+    syncRafId = 0;
+    if (!video || video.paused || video.ended || document.hidden || !isMockupVisible) return;
+    syncVideoUI(false);
+    syncRafId = requestAnimationFrame(syncLoopTick);
+  }
+
+  function startSyncLoop() {
+    if (syncRafId || !video || video.paused || video.ended || document.hidden || !isMockupVisible) return;
+    syncRafId = requestAnimationFrame(syncLoopTick);
   }
 
   function jumpToRow(idx) {
@@ -334,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetTime = parseFloat(cueRows[bounded].dataset.cueTime || '0');
     video.currentTime = targetTime;
     lastCueIdx = -2;
-    syncVideoUI();
+    syncVideoUI(true);
     if (video.paused) {
       video.play().catch(() => {});
     }
@@ -348,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!didInitialSeek && video.readyState >= 2 && video.seekable.length > 0) {
         didInitialSeek = true;
         video.currentTime = 14.8;
-        syncVideoUI();
+        syncVideoUI(true);
       }
       if (video.paused) {
         video.play().catch(() => {});
@@ -357,22 +365,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     video.addEventListener('loadeddata', startAtDialogue);
     video.addEventListener('canplay', startAtDialogue);
-    video.addEventListener('timeupdate', syncVideoUI);
-    video.addEventListener('seeked', syncVideoUI);
+    video.addEventListener('seeked', () => syncVideoUI(true));
 
     if (video.readyState >= 2) {
       startAtDialogue();
     }
 
-    setInterval(syncVideoUI, 90);
+    if ('IntersectionObserver' in window && mockupWrap) {
+      const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          isMockupVisible = Boolean(entries[0]?.isIntersecting);
+          if (isMockupVisible) {
+            syncVideoUI(true);
+            startSyncLoop();
+          } else {
+            stopSyncLoop();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      visibilityObserver.observe(mockupWrap);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopSyncLoop();
+      } else {
+        syncVideoUI(true);
+        startSyncLoop();
+      }
+    });
 
     video.addEventListener('play', () => {
       if (playBtn) playBtn.textContent = '❚❚';
+      syncVideoUI(true);
+      startSyncLoop();
     });
 
     video.addEventListener('pause', () => {
       if (playBtn) playBtn.textContent = '▶';
+      stopSyncLoop();
+      syncVideoUI(true);
     });
+
+    video.addEventListener('ended', () => {
+      stopSyncLoop();
+    });
+
+    if (!video.paused) {
+      startSyncLoop();
+    }
   }
 
   if (playBtn && video) {

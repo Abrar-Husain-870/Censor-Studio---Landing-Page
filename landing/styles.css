@@ -95,6 +95,7 @@ a {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .ambient-glow {
@@ -618,7 +619,7 @@ a {
   transform-origin: center center;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.82),
-    0 0 38px rgba(var(--reflect-rgb), 0.18),
+    0 0 38px rgba(214, 118, 54, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
     transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -633,7 +634,7 @@ a {
   border-color: rgba(255, 136, 0, 0.52);
   box-shadow:
     0 28px 70px rgba(0, 0, 0, 0.88),
-    0 0 46px rgba(var(--reflect-rgb), 0.24),
+    0 0 46px rgba(214, 118, 54, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
@@ -847,6 +848,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  contain: layout paint;
 }
 
 .scene-img {
@@ -857,6 +859,7 @@ a {
   object-fit: cover;
   object-position: center;
   display: block;
+  transform: translateZ(0);
 }
 
 .scene-scrim {
@@ -921,9 +924,8 @@ a {
   gap: 5px;
   padding: 3px 6px;
   border-radius: 999px;
-  background: rgba(14, 14, 16, 0.82);
+  background: rgba(12, 12, 14, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
 }
 
 .hud-pill--left {
@@ -981,9 +983,11 @@ a {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 38%;
+  width: 100%;
   background: #fff;
   border-radius: 99px;
+  transform-origin: left center;
+  transform: scaleX(0.38);
 }
 
 .scrubber-dot {
@@ -1092,6 +1096,7 @@ button.mini-pill:hover {
   );
   border: 1px solid rgba(255, 255, 255, 0.04);
   margin-bottom: 5px;
+  contain: layout paint;
 }
 
 .tl-tick {
