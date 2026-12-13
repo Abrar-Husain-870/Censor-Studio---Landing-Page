@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <!-- Ambient radial lighting matching reference -->
@@ -34,9 +34,9 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#setup-guide">Setup Guide</a>
-        <a href="#ai-privacy">AI &amp; Privacy</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -73,9 +73,9 @@
 
     <div class="mobile-drawer container" id="mobile-drawer" hidden>
       <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
       <a href="#how-it-works">How It Works</a>
       <a href="#setup-guide">Setup Guide</a>
-      <a href="#ai-privacy">AI &amp; Privacy</a>
       <a href="#faq">FAQ</a>
       <a href="./censor-studio.zip" class="btn-glossy js-download-trigger" download="censor-studio.zip" data-download-btn>
         Download Censor Studio (.zip)
@@ -140,30 +140,34 @@
           <p class="download-status" id="download-status" role="status" aria-live="polite" hidden></p>
 
           <!-- Clean collapsible Quick Start drawer right below CTA -->
-          <div class="quick-start-drawer" id="quick-start-drawer" hidden>
-            <div class="quick-start__top">
-              <span class="quick-start__heading">Quick Start (Portable ZIP)</span>
-              <div class="os-tabs" role="tablist" aria-label="Operating System">
-                <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-os="windows">Windows</button>
-                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="unix">macOS / Linux</button>
+          <div class="quick-start-drawer" id="quick-start-drawer" aria-hidden="true" inert>
+            <div class="quick-start-drawer__inner">
+              <div class="quick-start-card">
+                <div class="quick-start__top">
+                  <span class="quick-start__heading">Quick Start (Portable ZIP)</span>
+                  <div class="os-tabs" role="tablist" aria-label="Operating System">
+                    <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-os="windows">Windows</button>
+                    <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="unix">macOS / Linux</button>
+                  </div>
+                </div>
+
+                <ol class="quick-start__steps" data-os-panel="windows">
+                  <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
+                  <li><span class="qs-num">2</span> Double-click <code>start.bat</code></li>
+                  <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
+                </ol>
+
+                <ol class="quick-start__steps" data-os-panel="unix" hidden>
+                  <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
+                  <li><span class="qs-num">2</span> Run <code>./start.sh</code> in Terminal</li>
+                  <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
+                </ol>
+
+                <div class="quick-start__footer">
+                  <span class="quick-start__reqs">Python 3.10+ · FFmpeg (or <code>bin/</code>) · No GPU needed</span>
+                  <a href="#setup-guide" class="quick-start__link">Full guide ↓</a>
+                </div>
               </div>
-            </div>
-
-            <ol class="quick-start__steps" data-os-panel="windows">
-              <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
-              <li><span class="qs-num">2</span> Double-click <code>start.bat</code></li>
-              <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
-            </ol>
-
-            <ol class="quick-start__steps" data-os-panel="unix" hidden>
-              <li><span class="qs-num">1</span> Unzip <code>censor-studio.zip</code></li>
-              <li><span class="qs-num">2</span> Run <code>./start.sh</code> in Terminal</li>
-              <li><span class="qs-num">3</span> Opens automatically at <code>http://127.0.0.1:8765</code></li>
-            </ol>
-
-            <div class="quick-start__footer">
-              <span class="quick-start__reqs">Python 3.10+ · FFmpeg (or <code>bin/</code>) · No GPU needed</span>
-              <a href="#setup-guide" class="quick-start__link">Full guide ↓</a>
             </div>
           </div>
         </div>
@@ -655,6 +659,117 @@
       </div>
     </section>
 
+    <!-- SECTION D2: COMPARE CENSOR STUDIO VS ONLINE TOOLS -->
+    <section class="section container" id="compare">
+      <div class="lined-heading">
+        <span class="heading-line heading-line--left" aria-hidden="true"></span>
+        <h2>Censor Studio vs. Free Online Websites</h2>
+        <span class="heading-line heading-line--right" aria-hidden="true"></span>
+      </div>
+
+      <div class="compare-shell">
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>What Matters</th>
+                <th class="compare-col-cs">
+                  <span class="compare-brand-pill">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>Censor Studio</span>
+                  </span>
+                  <span class="compare-subtag">Local Desktop App · $0</span>
+                </th>
+                <th class="compare-col-web">
+                  <span>Free Online Censor Websites</span>
+                  <span class="compare-subtag">Browser Upload Tools</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-criteria">Security &amp; Privacy</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>100% local on your PC — zero video uploads to unknown servers</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>Requires uploading your personal or copyrighted video files</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Transparency</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>Open-source code, full flagged word table &amp; CSV audit export</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>Black-box cloud processing with no word-by-word audit log</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Speed &amp; Quality</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>Instant FFmpeg <code>-c:v copy</code> — 0% video quality loss</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>Slow multi-GB upload/download queues &amp; re-encoding compression</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Feasibility (Full Movies)</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>Handles 20+ GB series folders &amp; YouTube URLs up to 1080p</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>Strict 100–500 MB upload caps &amp; 5–10 minute clip limits</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Full Control</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>5 modes (Mute, Bleep, Ambient, Cut), 25ms trimmers &amp; clean <code>.srt</code></span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>One-size-fits-all auto-bleep with no timestamp fine-tuning</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Accuracy (Hindi &amp; English)</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>Subtitles + 3-tier YouTube probe + offline CPU AI &amp; Groq Hindi context</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>English-only auto-ASR that misses Hinglish &amp; Hindi slang</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="compare-criteria">Cost &amp; Limits</td>
+                <td class="compare-cs-cell">
+                  <span class="cmp-badge cmp-badge--yes" aria-hidden="true">✓</span>
+                  <span>Free forever · No watermarks · Unlimited episodes</span>
+                </td>
+                <td class="compare-web-cell">
+                  <span class="cmp-badge cmp-badge--no" aria-hidden="true">✕</span>
+                  <span>Watermarks, daily quotas, or paywalls after 1–2 short clips</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION E: HOW IT WORKS -->
     <section class="section container" id="how-it-works">
       <div class="lined-heading">
@@ -918,50 +1033,48 @@
 
     <!-- SECTION F & G: FAQ + FINAL DOWNLOAD CTA -->
     <section class="section container" id="faq">
+      <h2 class="faq-heading">Frequently Asked Questions</h2>
+
       <div class="bottom-grid">
         <!-- FAQ Accordion -->
-        <div class="faq-col">
-          <h2 class="faq-heading">Frequently Asked Questions</h2>
-
-          <div class="faq-list" id="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Does it require a GPU?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" hidden>
-                <p>No. Standard subtitle scanning works locally on any CPU without a GPU. Optional word-level AI alignment also runs on CPU via faster-whisper int8.</p>
-              </div>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does it require a GPU?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>No. Standard subtitle scanning works locally on any CPU without a GPU. Optional word-level AI alignment also runs on CPU via faster-whisper int8.</p>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Does it upload my movies?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" hidden>
-                <p>No. All scanning, previewing, and exporting runs locally on your machine. Only if you choose to enable the optional Groq API key are short audio clips sent for transcription.</p>
-              </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does it upload my movies?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>No. All scanning, previewing, and exporting runs locally on your machine. Only if you choose to enable the optional Groq API key are short audio clips sent for transcription.</p>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Is it free?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" hidden>
-                <p>Yes — 100% free forever with no subscriptions, accounts, or watermarks.</p>
-              </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is it free?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Yes — 100% free forever with no subscriptions, accounts, or watermarks.</p>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Does it reduce video quality?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-panel" hidden>
-                <p>No. Mute, Bleep, and Ambient modes copy the original video stream bit-for-bit using FFmpeg (-c:v copy) without re-encoding.</p>
-              </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does it reduce video quality?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>No. Mute, Bleep, and Ambient modes copy the original video stream bit-for-bit using FFmpeg (-c:v copy) without re-encoding.</p>
             </div>
           </div>
         </div>
@@ -1045,6 +1158,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

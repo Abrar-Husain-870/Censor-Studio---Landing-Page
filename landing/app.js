@@ -24,7 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function setQuickStartOpen(isOpen) {
     if (!quickStartToggle || !quickStartDrawer) return;
     quickStartToggle.setAttribute('aria-expanded', String(isOpen));
-    quickStartDrawer.hidden = !isOpen;
+    quickStartDrawer.classList.toggle('is-open', isOpen);
+    quickStartDrawer.setAttribute('aria-hidden', String(!isOpen));
+    if ('inert' in quickStartDrawer) {
+      quickStartDrawer.inert = !isOpen;
+    }
     const caret = quickStartToggle.querySelector('.toggle-caret');
     if (caret) {
       caret.textContent = isOpen ? '▴' : '▾';
